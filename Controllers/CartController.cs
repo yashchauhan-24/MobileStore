@@ -143,7 +143,8 @@ namespace MobileStore.Controllers
                     OrderDate = DateTime.Now,
                     TotalAmount = cart.Sum(c => c.Total),
                     Status = "Pending",
-                    ShippingAddress = model.ShippingAddress
+                    ShippingAddress = model.ShippingAddress,
+                    PaymentMethod = model.PaymentMethod
                 };
 
                 _context.Orders.Add(order);

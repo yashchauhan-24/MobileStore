@@ -14,6 +14,9 @@ namespace MobileStore.Models
 
         // Navigation properties
         public IdentityUser User { get; set; }
+        
+        public string? PaymentMethod { get; set; }  
+        
 
         public ICollection<OrderItem> OrderItems { get; set; }  // collection
     }

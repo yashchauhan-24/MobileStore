@@ -4,15 +4,17 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MobileStore.Data;
 using MobileStore.Models;
-using System.IO;
-using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
+using System.Linq;
+using System.IO;
 
-namespace MobileStore.Controllers
+namespace MobileStore.Areas.Admin.Controllers   // ✅ namespace change
 {
     [Authorize(Roles = "Admin")]
+    [Area("Admin")]   // ✅ Area attribute
     public class AdminController : Controller
-    {
+    {    
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _hostEnvironment;
 
@@ -136,6 +138,14 @@ namespace MobileStore.Controllers
             if (product == null) return NotFound();
             ViewBag.CategoryId = new SelectList(_context.Categories, "Id", "Name", product.CategoryId);
             return View(product);
+        }
+        public IActionResult Dashboard()
+        {
+            // Kuch basic stats dikhane hain to bhej sakte ho
+            ViewBag.TotalProducts = _context.Products.Count();
+            ViewBag.TotalOrders = _context.Orders.Count();
+            ViewBag.TotalCategories = _context.Categories.Count();
+            return View();
         }
 
         [HttpPost]
