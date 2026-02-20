@@ -1,0 +1,37 @@
+﻿@model Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <img src="@Model.ImageUrl" class="img-fluid" alt="@Model.Name">
+    </div>
+    <div class="col-md-6">
+        <h2>@Model.Name</h2>
+        <p class="text-muted">Category: @Model.Category?.Name</p>
+        <h3 class="text-primary">₹@Model.Price</h3>
+        <p>@Model.Description</p>
+        <p>Availability: @(Model.Stock > 0 ? "In Stock" : "Out of Stock")</p>
+
+        @if (Model.Stock > 0)
+        {
+            <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <div class="row g-2">
+                    <div class="col-auto">
+                        <input type="number" name="quantity" value="1" min="1" max="@Model.Stock" class="form-control" style="width:80px;" />
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-success">Add to Cart</button>
+                    </div>
+                </div>
+            </form>
+        }
+        else
+        {
+            <button class="btn btn-secondary" disabled>Out of Stock</button>
+        }
+    </div>
+</div>

@@ -1,0 +1,46 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h2>Checkout</h2>
+
+<form asp-action="Checkout" method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Shipping Address</h4>
+            <div class="mb-3">
+                <label asp-for="ShippingAddress" class="form-label"></label>
+                <textarea asp-for="ShippingAddress" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Place Order</button>
+        </div>
+        <div class="col-md-6">
+            <h4>Order Summary</h4>
+            @{
+                var cart = Context.Session.GetString("Cart");
+                var items = string.IsNullOrEmpty(cart) ? new List<CartItem>() :
+                Newtonsoft.Json.JsonConvert.DeserializeObject<List<CartItem>>(cart);
+            }
+            <table class="table">
+                @foreach (var item in items)
+                {
+                    <tr>
+                        <td>@item.ProductName (x@(item.Quantity))</td>
+                        <td class="text-end">₹@item.Total</td>
+                    </tr>
+                }
+                <tr>
+                    <th>Total</th>
+                    <th class="text-end">₹@items.Sum(i => i.Total)</th>
+                </tr>
+            </table>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

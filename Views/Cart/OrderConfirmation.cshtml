@@ -1,0 +1,13 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="alert alert-success">
+    <h4>Thank you for your order!</h4>
+    <p>Your order #@Model.Id has been placed successfully.</p>
+    <p>We will ship it to: @Model.ShippingAddress</p>
+    <p>Total amount: ₹@Model.TotalAmount</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Continue Shopping</a>
+</div>

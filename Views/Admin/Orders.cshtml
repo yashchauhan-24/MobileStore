@@ -1,0 +1,48 @@
+﻿@model IEnumerable<MobileStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h2>Orders</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.User?.UserName</td>
+                <td>@item.OrderDate.ToString("dd-MMM-yyyy")</td>
+                <td>₹@item.TotalAmount</td>
+                <td>
+                    <span class="badge bg-@(item.Status == "Pending" ? "warning" : item.Status == "Shipped" ? "info" : "success")">
+                        @item.Status
+                    </span>
+                </td>
+                <td>
+                    <form asp-action="UpdateOrderStatus" method="post" style="display:flex; gap:5px;">
+                        <input type="hidden" name="orderId" value="@item.Id" />
+                        <select name="status" class="form-select form-select-sm" style="width:100px;">
+                            <option selected>@item.Status</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

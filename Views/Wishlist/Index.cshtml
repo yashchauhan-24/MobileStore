@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MobileStore.Models.WishlistItem>
+
+@{
+    ViewData["Title"] = "My Wishlist";
+}
+
+<h2 class="mb-4">My Wishlist</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Your wishlist is empty. <a asp-controller="Home" asp-action="Index">Start shopping</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <img src="@item.Product?.ImageUrl" class="card-img-top" alt="@item.Product?.Name" style="height:200px; object-fit:contain;">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Product?.Name</h5>
+                        <p class="card-text">₹@item.Product?.Price</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 d-flex justify-content-between">
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-primary">View</a>
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
