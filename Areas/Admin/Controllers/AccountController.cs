@@ -35,7 +35,7 @@ namespace MobileStore.Areas.Admin.Controllers
                     var user = await _userManager.FindByEmailAsync(model.Email);
                     if (user != null && await _userManager.IsInRoleAsync(user, "Admin"))
                     {
-                        // ✅ Redirect to Admin Dashboard
+                        // ✅ Successful login – redirect to Dashboard
                         return RedirectToAction("Dashboard", "Admin", new { area = "Admin" });
                     }
                     else
@@ -46,7 +46,7 @@ namespace MobileStore.Areas.Admin.Controllers
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    ModelState.AddModelError(string.Empty, "Invalid email or password.");
                 }
             }
             return View(model);

@@ -25,6 +25,7 @@ namespace MobileStore.Data
             }
 
             // Create admin user
+            // Create admin user
             string adminEmail = "admin@admin.com";
             string adminPassword = "Admin@123";
             if (await userManager.FindByEmailAsync(adminEmail) == null)

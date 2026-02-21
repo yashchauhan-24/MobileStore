@@ -167,7 +167,11 @@ namespace MobileStore.Controllers
                 }
                 await _context.SaveChangesAsync();
 
+                // Clear cart
                 SaveCart(new List<CartItem>());
+
+                // ✅ SUCCESS MESSAGE (SIRF YEH LINE ADDI KI HAI)
+                TempData["Success"] = "Order placed successfully!";
 
                 return RedirectToAction("OrderConfirmation", new { id = order.Id });
             }

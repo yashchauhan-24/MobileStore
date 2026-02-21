@@ -1,66 +1,37 @@
-﻿@* Email: admin@admin.com
-
-Password: Admin@123
- *@
-
-
-@{
-    ViewData["Title"] = "Admin Dashboard";
+﻿@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="container mt-4">
-    <h1 class="mb-4">Admin Dashboard</h1>
-
-    <div class="row">
-        <!-- Categories Card -->
-        <div class="col-md-4 mb-4">
-            <div class="card text-white bg-dark h-100">
-                <div class="card-body text-center">
-                    <i class="bi bi-tags display-4 mb-3 d-block"></i>
-                    <h5 class="card-title">Categories</h5>
-                    <p class="display-6">@ViewBag.TotalCategories</p>
-                    <a asp-action="Categories" class="btn btn-outline-light">Manage Categories</aControllers
-                </div>
-            </div>
-        </div>
-
-        <!-- Products Card -->
-        <div class="col-md-4 mb-4">
-            <div class="card text-white bg-secondary h-100">
-                <div class="card-body text-center">
-                    <i class="bi bi-phone display-4 mb-3 d-block"></i>
-                    <h5 class="card-title">Products</h5>
-                    <p class="display-6">@ViewBag.TotalProducts</p>
-                    <a asp-action="Products" class="btn btn-outline-light">Manage Products</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Orders Card -->
-        <div class="col-md-4 mb-4">
-            <div class="card text-white bg-dark h-100">
-                <div class="card-body text-center">
-                    <i class="bi bi-cart-check display-4 mb-3 d-block"></i>
-                    <h5 class="card-title">Orders</h5>
-                    <p class="display-6">@ViewBag.TotalOrders</p>
-                    <a asp-action="Orders" class="btn btn-outline-light">View Orders</a>
-                </div>
-            </div>
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card-dashboard">
+            <h6>Total Products</h6>
+            <h2>@ViewBag.TotalProducts</h2>
+            <a asp-action="Products" class="btn btn-outline-primary btn-sm mt-2">View All</a>
         </div>
     </div>
+    <div class="col-md-4 mb-3">
+        <div class="card-dashboard">
+            <h6>Total Orders</h6>
+            <h2>@ViewBag.TotalOrders</h2>
+            <a asp-action="Orders" class="btn btn-outline-primary btn-sm mt-2">View All</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card-dashboard">
+            <h6>Total Categories</h6>
+            <h2>@ViewBag.TotalCategories</h2>
+            <a asp-action="Categories" class="btn btn-outline-primary btn-sm mt-2">View All</a>
+        </div>
+    </div>
+</div>
 
-    <!-- Quick Actions or Recent Items (optional) -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5>Quick Actions</h5>
-                </div>
-                <div class="card-body">
-                    <a asp-action="CreateProduct" class="btn btn-primary me-2">Add New Product</a>
-                    <a asp-action="CreateCategory" class="btn btn-secondary">Add New Category</a>
-                </div>
-            </div>
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card-dashboard">
+            <h5>Quick Actions</h5>
+            <a asp-action="CreateProduct" class="btn btn-admin me-2">Add New Product</a>
+            <a asp-action="CreateCategory" class="btn btn-outline-admin">Add New Category</a>
         </div>
     </div>
 </div>

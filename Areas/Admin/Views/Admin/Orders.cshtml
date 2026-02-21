@@ -4,45 +4,49 @@
     ViewData["Title"] = "Orders";
 }
 
-<h2>Orders</h2>
+<h4 class="mb-4">Orders</h4>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Order ID</th>
-            <th>Customer</th>
-            <th>Date</th>
-            <th>Total</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
+<div class="table-admin">
+    <table class="table table-hover mb-0">
+        <thead>
             <tr>
-                <td>@item.Id</td>
-                <td>@item.User?.UserName</td>
-                <td>@item.OrderDate.ToString("dd-MMM-yyyy")</td>
-                <td>₹@item.TotalAmount</td>
-                <td>
-                    <span class="badge bg-@(item.Status == "Pending" ? "warning" : item.Status == "Shipped" ? "info" : "success")">
-                        @item.Status
-                    </span>
-                </td>
-                <td>
-                    <form asp-action="UpdateOrderStatus" method="post" style="display:flex; gap:5px;">
-                        <input type="hidden" name="orderId" value="@item.Id" />
-                        <select name="status" class="form-select form-select-sm" style="width:100px;">
-                            <option selected>@item.Status</option>
-                            <option value="Shipped">Shipped</option>
-                            <option value="Delivered">Delivered</option>
-                            <option value="Cancelled">Cancelled</option>
-                        </select>
-                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
-                    </form>
-                </td>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>#@item.Id</td>
+                    <td>@item.User?.UserName ?? "Guest"</td>
+                    <td>@item.OrderDate.ToString("dd-MMM-yyyy")</td>
+                    <td>₹@item.TotalAmount</td>
+                    <td>@item.PaymentMethod</td>
+                    <td>
+                        <span class="badge bg-@(item.Status == "Pending" ? "warning" : item.Status == "Shipped" ? "info" : "success")">
+                            @item.Status
+                        </span>
+                    </td>
+                    <td>
+                        <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="orderId" value="@item.Id" />
+                            <select name="status" class="form-select form-select-sm" style="width:100px;">
+                                <option selected>@item.Status</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-admin">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

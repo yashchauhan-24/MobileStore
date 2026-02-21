@@ -4,6 +4,16 @@
     ViewData["Title"] = "Order Confirmation";
 }
 
+<!-- ✅ Success Message Box -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Tumhara existing confirmation content -->
 <div class="alert alert-success">
     <h4>Thank you for your order!</h4>
     <p>Your order #@Model.Id has been placed successfully.</p>

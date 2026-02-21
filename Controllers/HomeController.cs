@@ -15,19 +15,16 @@ namespace MobileStore.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index(string search)  
+        public async Task<IActionResult> Index(string search)
         {
             var products = _context.Products.AsQueryable();
 
             if (!string.IsNullOrEmpty(search))
             {
-                products = products.Where(p =>
-                    p.Name.Contains(search) ||
-                    p.Description.Contains(search)
-                );
+                products = products.Where(p => p.Name.Contains(search) || p.Description.Contains(search));
             }
 
-            products = products.OrderByDescending(p => p.CreatedAt).Take(8); 
+            products = products.OrderByDescending(p => p.CreatedAt).Take(8);
             return View(await products.ToListAsync());
         }
     }
